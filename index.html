@@ -4,9 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Surprise Gift</title>
+<title>Gift Surprise 2.0</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
@@ -14,89 +18,195 @@ body {
     justify-content: center;
     align-items: center;
     text-align: center;
-    font-family: Arial;
-    background: linear-gradient(135deg,#ff9aaf,#a78bfa);
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff8fab,#a78bfa,#7dd3fc);
     color: white;
+    overflow: hidden;
 }
 
-.container { padding: 20px; }
+.container {
+    width: 90%;
+    max-width: 450px;
+    padding: 25px;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+}
+
+h1 {
+    font-size: 29px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    text-align: center;
+    margin: 15px 0;
+}
 
 #gift {
-    font-size: 120px;
+    font-size: 125px;
     cursor: pointer;
-    animation: bounce 1.5s infinite;
+    display: inline-block;
+    transition: transform .3s;
 }
 
-@keyframes bounce {
-    50% { transform: translateY(-15px); }
+#gift:hover {
+    transform: scale(1.1);
+}
+
+.shake {
+    animation: shake .5s;
+}
+
+@keyframes shake {
+    0%,100% { transform: rotate(0); }
+    25% { transform: rotate(-18deg); }
+    50% { transform: rotate(18deg); }
+    75% { transform: rotate(-10deg); }
 }
 
 #surprise {
-    font-size: 100px;
-    animation: pop .7s ease;
+    font-size: 110px;
+    animation: pop .8s ease;
 }
 
 @keyframes pop {
-    from { transform: scale(0); }
-    to { transform: scale(1); }
+    0% { transform: scale(0); }
+    70% { transform: scale(1.3); }
+    100% { transform: scale(1); }
 }
 
 button {
-    padding: 13px 25px;
-    border: none;
-    border-radius: 25px;
     background: white;
-    color: #9145c9;
-    font-size: 17px;
+    color: #a044aa;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 25px;
+    font-size: 16px;
     cursor: pointer;
-    margin-top: 20px;
+    margin: 10px 5px;
+}
+
+.float {
+    position: fixed;
+    bottom: -30px;
+    font-size: 25px;
+    pointer-events: none;
+    animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.hidden {
+    display: none;
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
-<h1>A Special Gift For You ❤️</h1>
-<p>Tap the gift to open your surprise!</p>
+<h1>🎁 A Special Surprise!</h1>
+
+<p>Someone has prepared something special for you.</p>
+
+<input id="name" placeholder="Enter your name">
+
+<p>Tap the gift to discover your surprise!</p>
 
 <div id="gift" onclick="openGift()">🎁</div>
 
 <div id="result"></div>
 
-<button onclick="resetGift()">Try Again 🔄</button>
+<button onclick="resetGift()">🔄 Try Again</button>
 
 </div>
 
 <script>
+
 const gifts = [
-    ["❤️","Sending you lots of love!"],
+    ["❤️","A heart full of love!"],
     ["🌸","A beautiful flower for you!"],
-    ["🎆","Let the celebration begin!"],
-    ["🧦","A cozy surprise for you!"]
+    ["🎆","A sky full of celebrations!"],
+    ["🧦","A cozy surprise just for you!"]
 ];
 
 let opened = false;
 
 function openGift() {
+
     if(opened) return;
+
     opened = true;
 
-    document.getElementById("gift").style.display = "none";
+    const gift = document.getElementById("gift");
+    const result = document.getElementById("result");
 
-    const item = gifts[Math.floor(Math.random()*gifts.length)];
+    const name = document.getElementById("name").value.trim()
+        || "Amazing Person";
 
-    document.getElementById("result").innerHTML =
-        `<div id="surprise">${item[0]}</div>
-         <h2>${item[1]}</h2>
-         <p>Your surprise is here! 🎉</p>`;
+    gift.classList.add("shake");
+
+    setTimeout(() => {
+
+        gift.classList.add("hidden");
+
+        const item = gifts[
+            Math.floor(Math.random() * gifts.length)
+        ];
+
+        result.innerHTML = `
+            <h2>Surprise, ${name}! ❤️</h2>
+            <div id="surprise">${item[0]}</div>
+            <h3>${item[1]}</h3>
+            <p>Made with love! ✨</p>
+        `;
+
+        for(let i = 0; i < 18; i++) {
+            createFloat();
+        }
+
+    }, 500);
+}
+
+function createFloat() {
+
+    const symbols = ["❤️","✨","🌸","💖","⭐"];
+
+    const element = document.createElement("div");
+
+    element.className = "float";
+    element.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    element.style.left = Math.random() * 100 + "vw";
+
+    document.body.appendChild(element);
+
+    setTimeout(() => element.remove(), 3000);
 }
 
 function resetGift() {
+
     opened = false;
-    document.getElementById("gift").style.display = "block";
+
+    document.getElementById("gift").classList.remove("shake");
+    document.getElementById("gift").classList.remove("hidden");
+
     document.getElementById("result").innerHTML = "";
 }
+
 </script>
 
 </body>
