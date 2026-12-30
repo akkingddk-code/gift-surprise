@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise Gift</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: Arial;
+    background: linear-gradient(135deg,#ff9aaf,#a78bfa);
+    color: white;
+}
+
+.container { padding: 20px; }
+
+#gift {
+    font-size: 120px;
+    cursor: pointer;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-15px); }
+}
+
+#surprise {
+    font-size: 100px;
+    animation: pop .7s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #9145c9;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>A Special Gift For You ❤️</h1>
+<p>Tap the gift to open your surprise!</p>
+
+<div id="gift" onclick="openGift()">🎁</div>
+
+<div id="result"></div>
+
+<button onclick="resetGift()">Try Again 🔄</button>
+
+</div>
+
+<script>
+const gifts = [
+    ["❤️","Sending you lots of love!"],
+    ["🌸","A beautiful flower for you!"],
+    ["🎆","Let the celebration begin!"],
+    ["🧦","A cozy surprise for you!"]
+];
+
+let opened = false;
+
+function openGift() {
+    if(opened) return;
+    opened = true;
+
+    document.getElementById("gift").style.display = "none";
+
+    const item = gifts[Math.floor(Math.random()*gifts.length)];
+
+    document.getElementById("result").innerHTML =
+        `<div id="surprise">${item[0]}</div>
+         <h2>${item[1]}</h2>
+         <p>Your surprise is here! 🎉</p>`;
+}
+
+function resetGift() {
+    opened = false;
+    document.getElementById("gift").style.display = "block";
+    document.getElementById("result").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
